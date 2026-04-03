@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Haven Detailing | Abilene, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #080808;
+    --dark: #101010;
+    --dark2: #181818;
+    --dark3: #222222;
+    --blue: #1a6cf0;
+    --blue-light: #4d8ff5;
+    --blue-pale: rgba(26,108,240,0.1);
+    --blue-border: rgba(26,108,240,0.25);
+    --white: #f0f4ff;
+    --gray: #6b7280;
+    --gray-light: #9ca3af;
+    --border: rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,108,240,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,108,240,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(8,8,8,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-box {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  }
+
+  .logo-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .logo-text span { color: var(--blue-light); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-light); }
+
+  .nav-cta {
+    background: var(--blue) !important;
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--blue-light);
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--blue-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(26,108,240,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--blue-border);
+    background: var(--blue-pale);
+    color: var(--blue-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--blue-light);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 .blue { color: var(--blue-light); }
+  .hero h1 .outline {
+    -webkit-text-stroke: 1px rgba(240,244,255,0.3);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--gray-light);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; align-items: center; margin-bottom: 4rem; flex-wrap: wrap; }
+
+  .btn-blue {
+    background: var(--blue);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: 1px solid var(--blue-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-blue:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--gray-light);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--blue-border); color: var(--blue-light); }
+
+  /* HERO STATS ROW */
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .h-stat { }
+
+  .h-stat-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1;
+  }
+
+  .h-stat-label {
+    font-size: 0.72rem;
+    color: var(--gray);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .hero-right-card {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spec-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .spec-card:hover { border-color: var(--blue-border); }
+
+  .spec-icon {
+    width: 42px; height: 42px;
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .spec-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .spec-desc {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* PACKAGES */
+  .packages {
+    padding: 7rem 4rem;
+    background: var(--dark);
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+
+  .section-title span { color: var(--blue-light); }
+
+  .section-sub {
+    font-size: 0.9rem;
+    color: var(--gray-light);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .package-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .package-card:hover {
+    border-color: var(--blue-border);
+    transform: translateY(-4px);
+  }
+
+  .package-card.featured {
+    border-color: var(--blue);
+    background: linear-gradient(160deg, rgba(26,108,240,0.08) 0%, var(--dark2) 60%);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--blue);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .pkg-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .pkg-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .pkg-price {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    letter-spacing: 0.02em;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .pkg-price small {
+    font-family: 'Mulish', sans-serif;
+    font-size: 0.75rem;
+    color: var(--gray);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .pkg-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--gray-light);
+  }
+
+  .pkg-features li::before {
+    content: '✓';
+    color: var(--blue-light);
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 6rem 4rem;
+    background: var(--black);
+    position: relative;
+    z-index: 1;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-border), var(--blue-border), transparent);
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--dark2);
+    border: 1px solid var(--blue-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    position: relative;
+    z-index: 1;
+    background: var(--dark);
+  }
+
+  .step-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 7rem 4rem;
+    background: var(--dark);
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+
+  .testimonial-card:hover { border-color: var(--blue-border); }
+
+  .t-stars {
+    color: #f59e0b;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .t-text {
+    font-size: 0.88rem;
+    color: rgba(240,244,255,0.75);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .t-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .av1 { background: var(--blue); }
+  .av2 { background: #059669; }
+  .av3 { background: #d97706; }
+
+  .t-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--white);
+  }
+
+  .t-car {
+    font-size: 0.72rem;
+    color: var(--gray);
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 7rem 4rem;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .booking-left h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .booking-left h2 span { color: var(--blue-light); }
+
+  .booking-left p {
+    font-size: 0.9rem;
+    color: var(--gray-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: rgba(240,244,255,0.8);
+  }
+
+  .contact-icon {
+    width: 38px; height: 38px;
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .booking-form {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+
+  .booking-form h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 0.88rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input::placeholder { color: var(--gray); opacity: 0.6; }
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--blue); }
+  .form-group select option { background: var(--dark2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+    border: 1px solid var(--blue-light);
+  }
+
+  .submit-btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .footer-logo span { color: var(--blue-light); }
+
+  .footer-copy { font-size: 0.78rem; color: var(--gray); }
+
+  .footer-social { display: flex; gap: 0.8rem; }
+
+  .social-btn {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .social-btn:hover { background: var(--blue-pale); border-color: var(--blue-border); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-badge { animation: fadeUp 0.5s ease 0.1s both; }
+  .hero h1 { animation: fadeUp 0.5s ease 0.2s both; }
+  .hero-sub { animation: fadeUp 0.5s ease 0.3s both; }
+  .hero-btns { animation: fadeUp 0.5s ease 0.4s both; }
+  .hero-stats { animation: fadeUp 0.5s ease 0.5s both; }
+  .hero-right-card { animation: slideIn 0.6s ease 0.3s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 1.5rem 4rem; min-height: auto; }
+    .hero h1 { font-size: 3.2rem; }
+    .hero-right-card { display: none; }
+    .packages { padding: 4rem 1.5rem; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .process { padding: 4rem 1.5rem; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .testimonials { padding: 4rem 1.5rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">🚗</div>
+    <div class="logo-text">Auto <span>Haven</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Abilene's Mobile Detailing Service
+    </div>
+    <h1>
+      YOUR CAR<br>
+      DESERVES<br>
+      <span class="blue">THE BEST</span><br>
+      <span class="outline">DETAIL</span>
+    </h1>
+    <p class="hero-sub">Professional mobile auto detailing that comes straight to your door. We bring showroom-quality results to your driveway in Abilene, TX — no drop-off needed.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-blue">🚗 Book a Detail</a>
+      <a href="#packages" class="btn-ghost">View Packages →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-stat-num">829+</span>
+        <div class="h-stat-label">Happy Clients</div>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">5★</span>
+        <div class="h-stat-label">Facebook Rating</div>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">100%</span>
+        <div class="h-stat-label">Mobile Service</div>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">48hr</span>
+        <div class="h-stat-label">Booking Window</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right-card">
+    <div class="spec-card">
+      <div class="spec-icon">🏠</div>
+      <div>
+        <div class="spec-title">We Come To You</div>
+        <div class="spec-desc">No drop-off, no waiting rooms</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">✨</div>
+      <div>
+        <div class="spec-title">Showroom Finish</div>
+        <div class="spec-desc">Premium products, pro results</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">🛡️</div>
+      <div>
+        <div class="spec-title">Satisfaction Guaranteed</div>
+        <div class="spec-desc">100% happy or we fix it free</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">📍</div>
+      <div>
+        <div class="spec-title">Abilene & Surrounding Areas</div>
+        <div class="spec-desc">We travel to you anywhere locally</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="section-label">Detailing Packages</div>
+  <h2 class="section-title">Choose Your <span>Package</span></h2>
+  <p class="section-sub">From a quick exterior wash to a full interior and exterior detail — we have a package for every need and budget.</p>
+  <div class="packages-grid">
+    <div class="package-card">
+      <span class="pkg-icon">💧</span>
+      <div class="pkg-name">Basic Wash</div>
+      <span class="pkg-price">$49 <small>/ vehicle</small></span>
+      <ul class="pkg-features">
+        <li>Exterior hand wash & dry</li>
+        <li>Wheel & tire cleaning</li>
+        <li>Window cleaning</li>
+        <li>Interior vacuum</li>
+        <li>Dashboard wipe down</li>
+      </ul>
+    </div>
+    <div class="package-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <span class="pkg-icon">⭐</span>
+      <div class="pkg-name">Full Detail</div>
+      <span class="pkg-price">$149 <small>/ vehicle</small></span>
+      <ul class="pkg-features">
+        <li>Everything in Basic Wash</li>
+        <li>Interior deep clean & shampoo</li>
+        <li>Leather/vinyl conditioning</li>
+        <li>Engine bay cleaning</li>
+        <li>Clay bar treatment</li>
+        <li>Hand wax & polish</li>
+      </ul>
+    </div>
+    <div class="package-card">
+      <span class="pkg-icon">👑</span>
+      <div class="pkg-name">Premium Package</div>
+      <span class="pkg-price">$249 <small>/ vehicle</small></span>
+      <ul class="pkg-features">
+        <li>Everything in Full Detail</li>
+        <li>Paint correction</li>
+        <li>Ceramic coating application</li>
+        <li>Odor elimination treatment</li>
+        <li>Headlight restoration</li>
+        <li>6-month paint protection</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Simple <span>4-Step</span> Process</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Book Online</div>
+      <p class="step-desc">Choose your package and pick a date and time that works for you — takes less than 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">We Show Up</div>
+      <p class="step-desc">Our team arrives at your home or office with all equipment ready to go.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">We Detail</div>
+      <p class="step-desc">We work our magic while you relax inside. No waiting at a shop, no hassle.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Drive Away Clean</div>
+      <p class="step-desc">Inspect the results and drive off in your spotless, showroom-fresh vehicle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-label">Client Reviews</div>
+  <h2 class="section-title">What Clients <span>Say</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Had my wife's Highlander fully detailed and it came out looking brand new. They got every inch clean and the leather looks amazing. Very professional and reasonably priced!"</p>
+      <div class="t-author">
+        <div class="t-avatar av1">MR</div>
+        <div>
+          <div class="t-name">Mike R.</div>
+          <div class="t-car">Toyota Highlander — Full Detail</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"The mobile service is so convenient. They came right to my house while I worked from home. My truck looks cleaner than when I bought it. Will 100% be using them again!"</p>
+      <div class="t-author">
+        <div class="t-avatar av2">JT</div>
+        <div>
+          <div class="t-name">James T.</div>
+          <div class="t-car">Ford F-150 — Premium Package</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"My car had dog hair everywhere and smelled terrible. These guys completely transformed it. The odor is completely gone and it looks spotless inside. Absolutely worth every penny!"</p>
+      <div class="t-author">
+        <div class="t-avatar av3">SL</div>
+        <div>
+          <div class="t-name">Sarah L.</div>
+          <div class="t-car">Honda CR-V — Full Detail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-left">
+    <div class="section-label">Get Started</div>
+    <h2>Book Your <span>Detail</span> Today</h2>
+    <p>Ready for a spotless car without the hassle? Book your mobile detail below and we'll come to you anywhere in Abilene and surrounding areas.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        Abilene, TX & Surrounding Areas
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📘</div>
+        Auto Haven Detailing on Facebook
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        Mon–Sat: 8am–6pm
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🚗</div>
+        All vehicle types welcome
+      </div>
+    </div>
+  </div>
+  <div class="booking-form">
+    <h3>📋 Request a Detail</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(325) 555-0000">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vehicle Make</label>
+        <input type="text" placeholder="Ford, Toyota...">
+      </div>
+      <div class="form-group">
+        <label>Vehicle Model</label>
+        <input type="text" placeholder="F-150, Camry...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Package</label>
+      <select>
+        <option>Basic Wash — $49</option>
+        <option>Full Detail — $149</option>
+        <option>Premium Package — $249</option>
+        <option>Not sure — please advise</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <select>
+          <option>8:00 AM</option>
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your Address</label>
+      <input type="text" placeholder="123 Main St, Abilene, TX">
+    </div>
+    <button class="submit-btn">🚗 Request My Detail</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Auto <span>Haven</span> Detailing</div>
+  <div class="footer-copy">© 2025 Auto Haven Detailing, Abilene TX. All rights reserved.</div>
+  <div class="footer-social">
+    <a class="social-btn" href="#">📘</a>
+    <a class="social-btn" href="#">📸</a>
+  </div>
+</footer>
+
+</body>
+</html>
